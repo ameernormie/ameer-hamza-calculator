@@ -48,9 +48,11 @@ tells you to run `npm start`.
 
 ## Live URL
 
-<!-- TODO (author): the app is static and may be published; add the address here. -->
+The app is also running at <https://ameer-hamza-calculator.vercel.app/>.
 
-_Not yet published._
+This is the same `src/public/` folder, published as a static site on Vercel
+(`vercel.json` holds the settings). It is offered in addition to running the app
+yourself with `npm start`, not instead of it.
 
 ## Run the tests
 
