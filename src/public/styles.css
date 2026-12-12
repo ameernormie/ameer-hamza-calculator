@@ -1,0 +1,143 @@
+/* styles.css
+ *
+ * One simple layout for phone and computer. A light background, dark text and
+ * a visible focus outline. No dark mode. No fonts or images are loaded from
+ * anywhere.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+}
+
+/* Each field is a block in the single column. */
+.field {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* The tip presets are a fieldset; its radios sit on one wrapping line. */
+fieldset.field legend {
+  margin-bottom: 0.25rem;
+  padding: 0;
+}
+
+fieldset.field label {
+  display: inline-block;
+  margin: 0 1rem 0 0;
+}
+
+/* Fields are as wide as the column and never wider than the window. */
+input[type="text"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid #767676;
+  border-radius: 4px;
+}
+
+/* A visible focus outline everywhere. */
+:focus-visible {
+  outline: 3px solid #1a5fb4;
+  outline-offset: 1px;
+}
+
+/* Messages and the start notice are visibly different from normal text and do
+ * not rely on colour alone: a border and a "!" prefix as well as a colour. */
+.message {
+  margin: 0.25rem 0 0;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid #b3261e;
+  border-left-width: 4px;
+  border-radius: 4px;
+  background: #fff5f5;
+  color: #8c1d18;
+}
+
+.message::before {
+  content: "! ";
+  font-weight: 700;
+}
+
+#start-notice {
+  margin: 0 0 1rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #8a6d00;
+  border-left-width: 4px;
+  border-radius: 4px;
+  background: #fff8e1;
+  color: #5a4600;
+}
+
+#start-notice::before {
+  content: "! ";
+  font-weight: 700;
+}
+
+/* Results. */
+.results {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #d0d0d0;
+}
+
+.result-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.result-label {
+  font-weight: 600;
+  min-width: 7rem;
+}
+
+/* The working line and the Person rows wrap onto more lines when long, so that
+ * nothing is cut off in a 320px window and the page does not scroll sideways. */
+#working-line {
+  margin: 0.75rem 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+#person-rows {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+#person-rows li {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* The `hidden` attribute hides the start notice, empty messages, the working
+ * line and the Person rows. Make sure nothing overrides it. */
+[hidden] {
+  display: none !important;
+}

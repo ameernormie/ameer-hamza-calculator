@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- An empty icon, so the browser does not ask the server for one. -->
+    <link rel="icon" href="data:," />
+    <title>Tip and Bill Splitter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Tip and Bill Splitter</h1>
+
+      <!-- Shown only when the page is opened without the app running. app.js
+           hides it as the first thing it does. -->
+      <p id="start-notice">
+        This page only works while the app is running. In the project folder,
+        run npm start, then open the address it prints.
+      </p>
+
+      <!-- No <form>: pressing Enter in a text field then does nothing and the
+           page cannot reload. -->
+
+      <div class="field">
+        <label for="bill">Bill</label>
+        <input
+          type="text"
+          id="bill"
+          inputmode="decimal"
+          autocomplete="off"
+          aria-describedby="bill-message"
+        />
+        <p id="bill-message" class="message" hidden></p>
+      </div>
+
+      <fieldset class="field">
+        <legend>Tip</legend>
+        <label><input type="radio" name="tip-preset" value="0" /> 0%</label>
+        <label><input type="radio" name="tip-preset" value="10" /> 10%</label>
+        <label><input type="radio" name="tip-preset" value="15" checked /> 15%</label>
+        <label><input type="radio" name="tip-preset" value="20" /> 20%</label>
+      </fieldset>
+
+      <div class="field">
+        <label for="tip-custom">Custom tip (%)</label>
+        <input
+          type="text"
+          id="tip-custom"
+          inputmode="decimal"
+          autocomplete="off"
+          aria-describedby="tip-message"
+        />
+        <p id="tip-message" class="message" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="people">People (including you)</label>
+        <input
+          type="text"
+          id="people"
+          inputmode="numeric"
+          autocomplete="off"
+          value="1"
+          aria-describedby="people-message"
+        />
+        <p id="people-message" class="message" hidden></p>
+      </div>
+
+      <section class="results" aria-label="Result">
+        <div class="result-row">
+          <span class="result-label">Tip</span>
+          <span id="result-tip">&mdash;</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Total</span>
+          <span id="result-total">&mdash;</span>
+        </div>
+        <p id="working-line" hidden></p>
+        <div class="result-row">
+          <span class="result-label">Each person</span>
+          <span id="result-each">&mdash;</span>
+        </div>
+        <ul id="person-rows" hidden></ul>
+      </section>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
